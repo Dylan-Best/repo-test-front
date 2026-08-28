@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Stack</title>
+</head>
+<body>
+  <h1>Test ValaDeploy Stack</h1>
+  <p id="status">En attente...</p>
+
+  <script>
+    // ⚠️ À remplacer par l'URL publique réelle du composant back après déploiement
+    const API_URL = window.API_URL_INJECTED || "https://teststack01-back.sslip.io";
+
+    fetch(API_URL + "/api/ping-db")
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("status").textContent = JSON.stringify(data);
+      })
+      .catch(err => {
+        document.getElementById("status").textContent = "Erreur: " + err.message;
+      });
+  </script>
+</body>
+</html>
