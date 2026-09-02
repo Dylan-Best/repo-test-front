@@ -7,6 +7,16 @@ const PORT = process.env.PORT || 8080;
 const API_URL = process.env.API_URL || "http://localhost:3000"; 
 
 const server = http.createServer((req, res) => {
+  // . Autoriser les requêtes venant de n'importe quel origine (pour le dev)
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  // Gérer la requête preflight OPTIONS (souvent la cause des échecs CORS)
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204);
+    return res.end();
+        }
   const filePath = path.join(__dirname, 'index.html');
   
   // 2. On lit le fichier en UTF-8 pour pouvoir modifier le texte
